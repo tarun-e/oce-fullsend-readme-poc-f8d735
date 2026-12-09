@@ -1,0 +1,19 @@
+name: Fullsend OCC on OpenShift
+on:
+  push:
+    branches:
+      - poc/fullsend-gha-jd97n2-trigger
+permissions: {}
+jobs:
+  fullsend:
+    if: github.actor == 'tarun-etikala' && github.repository == 'tarun-e/oce-fullsend-readme-poc-f8d735'
+    runs-on: [self-hosted, linux, x64, fullsend-gha-jd97n2]
+    timeout-minutes: 12
+    steps:
+      - name: Run Fullsend coder through OCC
+        shell: bash
+        run: /work/poc/launch
+      - name: Report verified OCC and draft receipts
+        shell: bash
+        run: |
+          find /work/poc/runs -type f \( -name occ-receipt.json -o -name draft-receipt.json \) -print -exec cat {} \;
